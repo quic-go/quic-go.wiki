@@ -12,7 +12,15 @@ write about *nil* streams (closed streams)
 
 ## StreamFrame Handling
 
-* TODO: write about overlapping stream data
+### sending overlapping stream data
+
+A StreamFrame contains a chunk of data sent by the application. Since packets arrive out of order, each StreamFrame has a ByteOffset, and it's the task of the QUIC implementation to put the chunks of data in the correct order to pass them up to the application layer. That means that if there's a gap at the beginning of the receive window, it has to cache the incoming StreamFrames until a continuous chunk of data can be assembled.
+
+A client can now send the last byte of the allowed flow control window first, then the last two bytes, next the last three bytes and so on. If the server caches all these StreamFrames, the client can consume *O(N^2)* memory, where *N* is the number of bytes of the flow control window (1 MB for Chrome).
+
+This DOS vulnerability can be mitigated by keeping track of the received chunks of data. On arrival of a new StreamFrame one needs to check if the data overlaps with any previously received data. That way it can be guaranteed that the client can only consume *O(N)* memory.
+
+### gapped stream data
 * TODO: write about gapped stream data
 
 ## ACK Handling
