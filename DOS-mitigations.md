@@ -6,6 +6,10 @@ This page lists some of the DOS vulnerabilities we considered and that we implem
 * TODO: write about Padding in the first (?) packet
 * TODO: write about Certificate chain compressing / caching
 
+## Stream Handling
+
+write about *nil* streams (closed streams)
+
 ## StreamFrame Handling
 
 * TODO: write about overlapping stream data
