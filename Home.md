@@ -9,3 +9,16 @@ sudo dtrace -x ustackframes=1000 -n 'profile-99 /execname == "main" && arg1/ { @
 # Ctrl+C after some time
 ~/src/FlameGraph/stackcollapse.pl out.dtrace > folded.dtrace && sed 's|github.com/lucas-clemente/quic-go.||g' folded.dtrace > stripped.dtrace && ~/src/FlameGraph/flamegraph.pl --minwidth 1 stripped.dtrace > dtrace.svg && open dtrace.svg
 ```
+
+## Enable logging in a test
+
+```
+	f, err := os.Create("./log.txt")
+	if err != nil {
+		panic(err)
+	}
+	writer = bufio.NewWriter(f)
+
+	utils.SetLogWriter(writer)
+	utils.SetLogLevel(utils.LogLevelDebug)
+```
