@@ -13,12 +13,12 @@ sudo dtrace -x ustackframes=1000 -n 'profile-99 /execname == "main" && arg1/ { @
 ## Enable logging in a test
 
 ```
-	f, err := os.Create("./log.txt")
-	if err != nil {
-		panic(err)
-	}
-	writer = bufio.NewWriter(f)
+f, err := os.Create("./log.txt")
+if err != nil {
+	panic(err)
+}
+writer = bufio.NewWriter(f)
 
-	utils.SetLogWriter(writer)
-	utils.SetLogLevel(utils.LogLevelDebug)
+utils.SetLogWriter(writer)
+utils.SetLogLevel(utils.LogLevelDebug)
 ```
