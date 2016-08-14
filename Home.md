@@ -17,6 +17,17 @@ f, err := os.Create("./log.txt")
 if err != nil {
 	panic(err)
 }
+
+utils.SetLogWriter(f)
+utils.SetLogLevel(utils.LogLevelDebug)
+```
+
+or with a buffered Writer:
+```go
+f, err := os.Create("./log.txt")
+if err != nil {
+	panic(err)
+}
 writer = bufio.NewWriter(f)
 
 utils.SetLogWriter(writer)
