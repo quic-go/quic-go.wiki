@@ -1,3 +1,10 @@
+## Running it on a server
+
+It is necessary to bind it correctly:
+```
+go run example/main.go -bind "0.0.0.0:6121"
+```
+
 ## Profiling
 
 On OS X:
