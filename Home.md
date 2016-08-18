@@ -5,6 +5,12 @@ It is necessary to bind it correctly:
 go run example/main.go -bind "0.0.0.0:6121"
 ```
 
+## Watching
+
+```sh
+ginkgo watch -r -skipPackage integrationtests -skipMeasurements
+```
+
 ## Profiling
 
 On OS X:
