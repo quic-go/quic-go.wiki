@@ -3,36 +3,35 @@ This page lists some of the DOS vulnerabilities we considered and that we implem
 
 ## Cryptography
 
-* The initial CHLO received by a server must be padded to at least 1024 bytes, to prevent DOS amplification attacks.
-* A crypto message must not have more than 128 parameters, with less than 2k bytes each.
-* When caching the compressed certificate chains, we need to be careful not to blindly take the hashes the client sends as input for the cache, since a client sending random hashes could then either cause RAM usage or clearing of the cache (causing CPU).
-* We store up to `MaxUndecryptablePackets = 10` undecryptable packets before the handshake completes, and discard any later.
+- The initial CHLO received by a server must be padded to at least 1024 bytes, to prevent DOS amplification attacks.
+- A crypto message must not have more than 128 parameters, with less than 2k bytes each.
+- When caching the compressed certificate chains, we need to be careful not to blindly take the hashes the client sends as input for the cache, since a client sending random hashes could then either cause RAM usage or clearing of the cache (causing CPU).
+- We store up to `MaxUndecryptablePackets = 10` undecryptable packets before the handshake completes, and discard any later.
 
 TODO: STKs
 
 ## Connection Handling
 
-* We timeout the connection after a negotiated inactivity. We restrict the negotiation to 5-60sec.
-* We limit the max number of unprocessed packets we queue per session (`MaxSessionUnprocessedPackets = DefaultMaxCongestionWindow`).
-*
-* TODO: Other timeouts
+- We timeout the connection after a negotiated inactivity. We restrict the negotiation to 5-60sec.
+- We limit the max number of unprocessed packets we queue per session (`MaxSessionUnprocessedPackets = DefaultMaxCongestionWindow`).
+- TODO: Other timeouts
 
 ## Stream Handling
 
-* We limit the max number of streams to `MaxStreamsPerConnection|MaxIncomingDynamicStreams = 100`.
-*
+- We limit the max number of streams to `MaxStreamsPerConnection|MaxIncomingDynamicStreams = 100`.
 
 TODO: write about *nil* streams (closed streams)
 
 ## StreamFrame sending
 
-
+- We don't buffer data to send separately (e.g. in a ring-buffer) for performance reasons. Therefore we are not vulnerable to RAM-DOS there. Other implementations should take care to not blindly accept the peer's receive flow control window.
+- Our stream frame packing algorithm is *O(N)*.
 
 ## StreamFrame receiving
 
 ### Flow control
 
-* We limit the max flow control window per stream to 1MB, and the connection level window to 1.5MB, to limit the amount of RAM the client can consume. Violating any window causes a connection close.
+- We limit the max flow control window per stream to 1MB, and the connection level window to 1.5MB, to limit the amount of RAM the client can consume. Violating any window causes a connection close.
 
 ### Overlapping stream data
 
@@ -44,7 +43,7 @@ This DOS vulnerability can be mitigated by keeping track of the received chunks 
 
 ### Gapped stream data
 
-* TODO: write about gapped stream data
+- TODO: write about gapped stream data
 
 ## ACK Handling
 
@@ -56,7 +55,7 @@ up to QUIC 33: Every packet contains an Entropy Bit. Entropy Bits of all receive
 
 from QUIC 34: The server randomly skips packet numbers. On average, it skips one packet in (**TODO**: what's the name of the ServerParameter value) packets. If the client ACKs a packet that was skipped, the server closes the connection.
 
-* We limit the number of skipped packets we track.
+- We limit the number of skipped packets we track.
 
 ### ACKing too many packets with an ACK frame
 
