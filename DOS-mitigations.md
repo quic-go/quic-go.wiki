@@ -3,9 +3,9 @@ This page lists some of the DOS vulnerabilities we considered and that we implem
 
 ## Cryptography
 
-* TODO: write about Padding in the first (?) packet
-* TODO: write about Certificate chain compressing / caching
-* TODO: write about MaxUndecryptablePackets
+* The initial CHLO received by a server must be padded to at least 1024 bytes, to prevent DOS amplification attacks.
+* When caching the compressed certificate chains, we need to be careful not to blindly take the hashes the client sends as input for the cache, since a client sending random hashes could then either cause RAM usage or clearing of the cache (causing CPU).
+* We store up to `MaxUndecryptablePackets = 10` undecryptable packets before the handshake completes, and discard any later.
 
 ## Stream Handling
 
@@ -13,7 +13,7 @@ write about *nil* streams (closed streams)
 
 ## StreamFrame Handling
 
-### sending overlapping stream data
+### Sending overlapping stream data
 
 A StreamFrame contains a chunk of data sent by the application. Since packets arrive out of order, each StreamFrame has a ByteOffset, and it's the task of the QUIC implementation to put the chunks of data in the correct order to pass them up to the application layer. That means that if there's a gap at the beginning of the receive window, it has to cache the incoming StreamFrames until a continuous chunk of data can be assembled.
 
@@ -21,7 +21,8 @@ A client can now send the last byte of the allowed flow control window first, th
 
 This DOS vulnerability can be mitigated by keeping track of the received chunks of data. On arrival of a new StreamFrame one needs to check if the data overlaps with any previously received data. That way it can be guaranteed that the client can only consume *O(N)* memory.
 
-### gapped stream data
+### Gapped stream data
+
 * TODO: write about gapped stream data
 
 ## ACK Handling
