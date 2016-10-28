@@ -1,9 +1,9 @@
-The protocol provides multiple opportunities to DOS the peer, if not properly mitigated.
-This page lists some of the DOS vulnerabilities we considered and that we implemented a mitigation against.
+The protocol provides multiple opportunities to DoS the peer, if not properly mitigated.
+This page lists some of the DoS vulnerabilities we considered and that we implemented a mitigation against.
 
 ## Cryptography
 
-- The initial CHLO received by a server must be padded to at least 1024 bytes, to prevent DOS amplification attacks.
+- The initial CHLO received by a server must be padded to at least 1024 bytes, to prevent DoS amplification attacks.
 - A crypto message must not have more than 128 parameters, with less than 2k bytes each.
 - When caching the compressed certificate chains, we need to be careful not to blindly take the hashes the client sends as input for the cache, since a client sending random hashes could then either cause RAM usage or clearing of the cache (causing CPU).
 - We store up to `MaxUndecryptablePackets = 10` undecryptable packets before the handshake completes, and discard any later.
@@ -24,7 +24,7 @@ TODO: write about *nil* streams (closed streams)
 
 ## StreamFrame sending
 
-- We don't buffer data to send separately (e.g. in a ring-buffer) for performance reasons. Therefore we are not vulnerable to RAM-DOS there. Other implementations should take care to not blindly accept the peer's receive flow control window.
+- We don't buffer data to send separately (e.g. in a ring-buffer) for performance reasons. Therefore we are not vulnerable to RAM-DoS there. Other implementations should take care to not blindly accept the peer's receive flow control window.
 - Our stream frame packing algorithm is *O(N)*.
 
 ## StreamFrame receiving
@@ -39,7 +39,7 @@ A StreamFrame contains a chunk of data sent by the application. Since packets ar
 
 A client can now send the last byte of the allowed flow control window first, then the last two bytes, next the last three bytes and so on. If the server caches all these StreamFrames, the client can consume *O(N^2)* memory, where *N* is the number of bytes of the flow control window (1 MB for Chrome).
 
-This DOS vulnerability can be mitigated by keeping track of the received chunks of data. On arrival of a new StreamFrame one needs to check if the data overlaps with any previously received data. That way it can be guaranteed that the client can only consume *O(N)* memory.
+This DoS vulnerability can be mitigated by keeping track of the received chunks of data. On arrival of a new StreamFrame one needs to check if the data overlaps with any previously received data. That way it can be guaranteed that the client can only consume *O(N)* memory.
 
 ### Gapped stream data
 
