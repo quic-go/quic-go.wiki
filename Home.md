@@ -27,6 +27,7 @@ sudo dtrace -x ustackframes=1000 -n 'profile-99 /execname == "main" && arg1/ { @
 
 ```go
 f, err := os.Create("./log.txt")
+defer f.Close()
 if err != nil {
 	panic(err)
 }
@@ -38,6 +39,7 @@ utils.SetLogLevel(utils.LogLevelDebug)
 or with a buffered Writer:
 ```go
 f, err := os.Create("./log.txt")
+defer f.Close()
 if err != nil {
 	panic(err)
 }
