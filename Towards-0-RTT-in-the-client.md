@@ -1,8 +1,9 @@
 # Server Configs
 
 There needs to be a method to store the server configs between two request (or rather two separate connections). I think we could implement a `ServerConfigJar`, analogous to the `CookieJar` used in the `net/http` packet.
+We need to make sure the `CryptoSetupClient` correctly handles the case when the server sends a new `ServerConfig`.
 
-Maybe we could even reuse this for the server in order to store a `ServerConfig` that would survive a reboot of the server. 
+Maybe we could even reuse this for the server in order to store a `ServerConfig` that would survive a reboot of the server. We could then move to `ServerConfigs` with a reasonable (maybe application-defined) expiration date. 
 
 # Replay-safe requests
 
