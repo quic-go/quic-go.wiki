@@ -31,7 +31,7 @@ defer f.Close()
 if err != nil {
 	panic(err)
 }
-writer = bufio.NewWriter(f)
+writer := bufio.NewWriter(f)
 
 utils.SetLogWriter(writer)
 utils.SetLogLevel(utils.LogLevelDebug)
