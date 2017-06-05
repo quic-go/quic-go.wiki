@@ -13,6 +13,10 @@ ginkgo watch -r -skipPackage integrationtests -skipMeasurements
 
 ## Enable logging in a test
 
+Launch with env `QUIC_GO_LOG_LEVEL=2` set.
+
+To write the logs to a file:
+
 ```go
 f, err := os.Create("./log.txt")
 defer f.Close()
@@ -20,8 +24,7 @@ if err != nil {
 	panic(err)
 }
 
-utils.SetLogWriter(f)
-utils.SetLogLevel(utils.LogLevelDebug)
+log.SetOutput(f)
 ```
 
 or with a buffered Writer:
@@ -33,6 +36,5 @@ if err != nil {
 }
 writer := bufio.NewWriter(f)
 
-utils.SetLogWriter(writer)
-utils.SetLogLevel(utils.LogLevelDebug)
+log.SetOutput(writer)
 ```
