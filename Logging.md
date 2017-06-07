@@ -13,7 +13,6 @@ defer f.Close()
 if err != nil {
 	panic(err)
 }
-
 log.SetOutput(f)
 ```
 
@@ -24,7 +23,5 @@ defer f.Close()
 if err != nil {
 	panic(err)
 }
-writer := bufio.NewWriter(f)
-
-log.SetOutput(writer)
+log.SetOutput(bufio.NewWriter(f))
 ```
