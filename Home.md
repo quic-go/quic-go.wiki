@@ -13,7 +13,12 @@ ginkgo watch -r -skipPackage integrationtests -skipMeasurements
 
 ## Enable logging in a test
 
-Launch with env `QUIC_GO_LOG_LEVEL=2` set.
+Launch with env `QUIC_GO_LOG_LEVEL=x` set, with x:
+
+- 1 for Debug
+- 2 for Info
+- 3 for Error
+- 4 for no logging (default)
 
 To write the logs to a file:
 
