@@ -1,4 +1,4 @@
-Launch with env `QUIC_GO_LOG_LEVEL=loglevel` set, with loglevel "DEBUG", "INFO" or "ERROR". By default, logging is disabled.
+Launch with env `QUIC_GO_LOG_LEVEL=loglevel` set, with loglevel "DEBUG", "INFO" or "ERROR". By default logging is disabled.
 
 To write the logs to a file:
 
