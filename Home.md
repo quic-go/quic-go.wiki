@@ -11,3 +11,8 @@ Watching (recursively):
 ```sh
 ginkgo watch -r -skipPackage integrationtests -skipMeasurements
 ```
+
+Showing test coverage (of current package):
+```sh
+go test -coverprofile=cover.out&& go tool cover -html=cover.out
+```
