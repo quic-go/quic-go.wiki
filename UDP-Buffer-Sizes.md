@@ -11,7 +11,7 @@ It is recommended to increase the maximum buffer size by running:
 sysctl -w net.core.rmem_max=2500000
 sysctl -w net.core.wmem_max=2500000
 ```
-This command would increase the maximum send and the receive buffer size to roughly 2.5 MB.
+This command would increase the maximum send and the receive buffer size to roughly 2.5 MB. Note that these settings are not persisted across reboots.
 
 ## BSD
 
