@@ -1,4 +1,4 @@
-This article describes the situation before the [v0.37.0](https://github.com/quic-go/quic-go/releases/tag/v0.37.0) release. It DOES NOT apply to releases after this.
+**This article describes the situation before the [v0.37.0](https://github.com/quic-go/quic-go/releases/tag/v0.37.0) release. It DOES NOT apply to releases after this.**
 
 Current quic-go releases build with the most recent two versions of the Go compiler, and most importantly, are forwards-compatible. This means from v0.37.0 onwards, you can build any release with any new version of the Go compiler, as you can with any other Go library. This applies to yet unreleased Go versions as well.
 
